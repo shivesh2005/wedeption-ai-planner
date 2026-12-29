@@ -70,6 +70,7 @@ def generate_budget_weights(priorities) -> BudgetWeights:
         max_completion_tokens=1500,
         reasoning_effort="low")
     llm_output = response.choices[0].message.content
+    print('llm called')
 
     if not llm_output:
       raise ValueError("LLM returned an empty response.")
@@ -133,6 +134,8 @@ def get_llm_response(final_dict):
     - Allocated budget
     - Selected vendor name
     - Vendor price
+    - Phone number (exactly as provided in the input, or N/A if missing)
+    - Address (exactly as provided in the input, or N/A if missing)
     - Services or details provided in the input
 
     ## 3. Budget Summary
@@ -141,6 +144,8 @@ def get_llm_response(final_dict):
     - Allocated budget
     - Selected vendor
     - Vendor cost
+    - Phone
+    - Address
 
     ## 4. Recommendations
     Provide practical suggestions based on the provided information.
